@@ -1,0 +1,179 @@
+{
+  "scope": "repo",
+  "target": "acme/ios-app",
+  "reposTotal": 1,
+  "reposCapped": false,
+  "repos": [
+    {
+      "nameWithOwner": "acme/ios-app",
+      "isPrivate": true,
+      "runsTotalCount": 4,
+      "runsScanned": 4,
+      "runsCapped": false,
+      "runs": [
+        {
+          "id": 1001,
+          "name": "iOS Build",
+          "run_attempt": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 2001,
+              "run_id": 1001,
+              "run_attempt": 1,
+              "workflow_name": "iOS Build",
+              "name": "Archive (attempt 1, failed)",
+              "status": "completed",
+              "conclusion": "failure",
+              "created_at": "2026-12-10T10:00:00Z",
+              "started_at": "2026-12-10T10:00:30Z",
+              "completed_at": "2026-12-10T10:04:42Z",
+              "labels": ["xcode-27"],
+              "runner_id": 5001,
+              "runner_name": "GitHub Actions 5001"
+            },
+            {
+              "id": 2002,
+              "run_id": 1001,
+              "run_attempt": 2,
+              "workflow_name": "iOS Build",
+              "name": "Archive (attempt 2, rerun)",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-10T10:10:00Z",
+              "started_at": "2026-12-10T10:11:00Z",
+              "completed_at": "2026-12-10T10:17:01Z",
+              "labels": ["xcode-27"],
+              "runner_id": 5002,
+              "runner_name": "GitHub Actions 5002"
+            },
+            {
+              "id": 2003,
+              "run_id": 1001,
+              "run_attempt": 2,
+              "workflow_name": "iOS Build",
+              "name": "Lint on Linux",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-10T10:10:00Z",
+              "started_at": "2026-12-10T10:10:05Z",
+              "completed_at": "2026-12-10T10:12:00Z",
+              "labels": ["ubuntu-latest"],
+              "runner_id": 5003,
+              "runner_name": "GitHub Actions 5003"
+            }
+          ]
+        },
+        {
+          "id": 1002,
+          "name": "Nightly Test",
+          "run_attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 2004,
+              "run_id": 1002,
+              "run_attempt": 1,
+              "workflow_name": "Nightly Test",
+              "name": "Cross-midnight macOS test",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-10T23:52:00Z",
+              "started_at": "2026-12-10T23:54:10Z",
+              "completed_at": "2026-12-11T00:07:25Z",
+              "labels": ["macos-26-intel"],
+              "runner_id": 5004,
+              "runner_name": "GitHub Actions 5004"
+            },
+            {
+              "id": 2005,
+              "run_id": 1002,
+              "run_attempt": 1,
+              "workflow_name": "Nightly Test",
+              "name": "Never got a Mac",
+              "status": "completed",
+              "conclusion": "failure",
+              "created_at": "2026-12-10T23:52:00Z",
+              "started_at": "2026-12-11T23:52:00Z",
+              "completed_at": "2026-12-11T23:52:00Z",
+              "labels": ["macos-latest"],
+              "runner_id": null,
+              "runner_name": null
+            },
+            {
+              "id": 2006,
+              "run_id": 1002,
+              "run_attempt": 1,
+              "workflow_name": "Nightly Test",
+              "name": "Skipped release step",
+              "status": "completed",
+              "conclusion": "skipped",
+              "created_at": "2026-12-10T23:52:00Z",
+              "started_at": "2026-12-10T23:52:00Z",
+              "completed_at": "2026-12-10T23:52:00Z",
+              "labels": ["macos-latest"],
+              "runner_id": null,
+              "runner_name": null
+            }
+          ]
+        },
+        {
+          "id": 1003,
+          "name": "Release",
+          "run_attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 2007,
+              "run_id": 1003,
+              "run_attempt": 1,
+              "workflow_name": "Release",
+              "name": "Large Intel build",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-12T14:00:00Z",
+              "started_at": "2026-12-12T14:00:10Z",
+              "completed_at": "2026-12-12T14:10:00Z",
+              "labels": ["macos-26-large"],
+              "runner_id": 5007,
+              "runner_name": "GitHub Actions 5007"
+            },
+            {
+              "id": 2008,
+              "run_id": 1003,
+              "run_attempt": 1,
+              "workflow_name": "Release",
+              "name": "XLarge M2 Pro build (overlaps Large)",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-12T14:00:00Z",
+              "started_at": "2026-12-12T14:00:15Z",
+              "completed_at": "2026-12-12T14:05:15Z",
+              "labels": ["xcode-27-xlarge"],
+              "runner_id": 5008,
+              "runner_name": "GitHub Actions 5008"
+            },
+            {
+              "id": 2009,
+              "run_id": 1003,
+              "run_attempt": 1,
+              "workflow_name": "Release",
+              "name": "Office self-hosted Mac",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-12T14:00:00Z",
+              "started_at": "2026-12-12T14:00:05Z",
+              "completed_at": "2026-12-12T14:08:05Z",
+              "labels": ["self-hosted", "macOS", "ARM64"],
+              "runner_id": 9901,
+              "runner_name": "office-mini-1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

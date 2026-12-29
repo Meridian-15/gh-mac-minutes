@@ -1,0 +1,29 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Check executable bit and syntax
+        run: |
+          test -x ./gh-mac-minutes
+          node --check ./gh-mac-minutes
+      - name: Run unit and fixture tests
+        run: node --test
+      - name: Smoke test CLI with fixture
+        run: |
+          ./gh-mac-minutes --help
+          ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json
+          ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json --json > /dev/null
