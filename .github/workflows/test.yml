@@ -6,11 +6,11 @@ on:
   pull_request:
 
 jobs:
-  test:
+  test-linux:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [18, 20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,11 +19,30 @@ jobs:
       - name: Check executable bit and syntax
         run: |
           test -x ./gh-mac-minutes
-          node --check ./gh-mac-minutes
+          sh -n ./gh-mac-minutes
+          node --check ./lib/cli.js
       - name: Run unit and fixture tests
         run: node --test
       - name: Smoke test CLI with fixture
         run: |
           ./gh-mac-minutes --help
+          ./gh-mac-minutes --version
+          ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json
+          ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json --json > /dev/null
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run unit tests
+        run: node --test
+      - name: Smoke test shell entrypoint under Git Bash
+        shell: bash
+        run: |
+          sh -n ./gh-mac-minutes
+          ./gh-mac-minutes --version
           ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json
           ./gh-mac-minutes --fixtures test/fixtures/sample-repo.json --json > /dev/null

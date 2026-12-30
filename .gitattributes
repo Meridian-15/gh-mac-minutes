@@ -1,0 +1,3 @@
+gh-mac-minutes text eol=lf
+lib/*.js text eol=lf
+test/*.js text eol=lf
