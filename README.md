@@ -89,7 +89,7 @@ Sorted lowest monthly USD list price to highest, read directly from each host's 
 
 - **How much of your GitHub monthly credit is left:** Free (US$12), Pro and Team (US$18), and Enterprise Cloud (US$300) share one compute credit pool across Linux, Windows, macOS, and cloud sandboxes. The tool shows GitHub's list price before credits and notes the credit sizes beside it.
 - **Custom larger runner names:** if your organization created a larger macOS runner with a custom label that doesn't start with `macos-` or `xcode-`, the job API won't identify its SKU.
-- **Speed difference between chips:** the replay assumes equal job duration on GitHub's 3-core M1 (7 GB RAM) and a newer 12-core M6 (16 GB RAM) with warm caches. Time one real workflow on both before counting on a speedup.
+- **Speed difference between chips:** the replay assumes equal job duration on GitHub's 3-core M1 (7 GB RAM) and a newer 12-core M6 (16 GB RAM) with warm caches, so it counts against a Mac of your own. In our test of three open iOS apps on one night, an M6 was [4 to 13 times faster](https://roomier.dev/mac/mac-mini-m6-vs-github-macos-runner) than GitHub's standard Mac with 3 cores ([every run](https://github.com/Meridian-15/ios-build-times/tree/main/results/2026-12-30)). Time one real workflow of yours on both before you count on it.
 - **Self-hosted runner handoff delay and upkeep:** GitHub waits up to 60 seconds before re-offering a queued job to a self-hosted runner, and self-hosted Macs require you to manage Xcode updates, disk cleanup, and restarts.
 - **Tax, setup fees, and resale value:** all prices are pre-tax list prices; buying a Mac mini has resale value after 24 months, while home or office hosting carries internet and power reliability risk.
 
