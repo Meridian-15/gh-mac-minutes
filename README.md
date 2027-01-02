@@ -12,6 +12,8 @@ gh extension install Meridian-15/gh-mac-minutes && gh mac-minutes
 
 Requires [GitHub CLI (`gh`)](https://cli.github.com/) signed in (`gh auth login`), [Node.js](https://nodejs.org/) 18+, and on Windows, Git Bash (`sh`, included with [Git for Windows](https://git-scm.com/download/win), which `gh` uses to run script extensions).
 
+On January 2, 2027, Roomier simulated 100 private macOS jobs over 30 days, assuming that each job takes 33 minutes on either platform and that no plan credit remains. At the rate above, standard GitHub macOS runners cost US$204.60, while a Roomier Mac running one job at a time costs US$139 a month and handles the jobs without delay if they arrive sequentially. In a second simulation, jobs arrive in pairs every six hours, so on one Mac the second job in each pair waits 33 minutes for the first to finish. Two Macs would avoid that wait but would cost US$278 a month, which is more than the GitHub runners in this example.
+
 ## Real output
 
 Measured on December 29, 2026 against `Alamofire/Alamofire` (a public repository, priced with `--as-if-private` to model private billing; without `--as-if-private`, the tool prints `Free on GitHub, stay there.`):
